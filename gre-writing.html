@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRE Analytical Writing — Analyze an Issue</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p><a href="topics.html?ch=GRE%20General%20Test">&larr; GRE General Test</a></p>
+  <h1>Analytical Writing — Analyze an Issue</h1>
+  <p class="note">One essay task, like the real GRE. 30 minutes. Take a position,
+  support it with reasons and examples, and address the strongest counterargument.
+  Aim for roughly 500 words. Your draft is saved on this device as you type.</p>
+</header>
+
+<section class="card">
+  <h2 id="prompt-head">Issue prompt</h2>
+  <p id="prompt-text" style="white-space:pre-wrap"></p>
+  <p id="prompt-directions" class="note"></p>
+  <button id="new-prompt" type="button">New prompt</button>
+</section>
+
+<section class="card">
+  <h2>Timer</h2>
+  <p id="timer" style="font-size:2em;font-weight:bold">30:00</p>
+  <button id="timer-start" type="button">Start</button>
+  <button id="timer-pause" type="button">Pause</button>
+  <button id="timer-reset" type="button">Reset</button>
+</section>
+
+<section class="card">
+  <h2>Your essay</h2>
+  <textarea id="essay" rows="18" style="width:100%" placeholder="Write your essay here..."></textarea>
+  <p class="note"><span id="word-count">0 words</span> · draft saved on this device only</p>
+  <button id="clear-draft" type="button">Clear draft</button>
+</section>
+
+<script src="sync.js"></script>
+<script>
+var PROMPTS = [
+  {
+    text: "Universities should require every student to take a variety of courses outside the student's field of study.",
+    dir: "Write a response in which you discuss the extent to which you agree or disagree with the recommendation and explain your reasoning for the position you take. In developing and supporting your position, describe specific circumstances in which adopting the recommendation would or would not be advantageous and explain how these examples shape your position."
+  },
+  {
+    text: "Governments should place few, if any, restrictions on scientific research and development.",
+    dir: "Write a response in which you discuss the extent to which you agree or disagree with the recommendation and explain your reasoning for the position you take. In developing and supporting your position, describe specific circumstances in which adopting the recommendation would or would not be advantageous and explain how these examples shape your position."
+  },
+  {
+    text: "The best way to teach is to praise positive actions and ignore negative ones.",
+    dir: "Write a response in which you discuss the extent to which you agree or disagree with the statement and explain your reasoning for the position you take. In developing and supporting your position, you should consider ways in which the statement might or might not hold true and explain how these considerations shape your position."
+  }
+];
+var KEY = 'greWritingDraft';
+var state = { idx: 0, left: 30 * 60, running: false, timer: null };
+try { state.idx = +(localStorage.getItem(KEY + ':idx') || 0) % PROMPTS.length; } catch (e) {}
+
+function showPrompt() {
+  document.getElementById('prompt-text').textContent = PROMPTS[state.idx].text;
+  document.getElementById('prompt-directions').textContent = PROMPTS[state.idx].dir;
+  var saved = '';
+  try { saved = localStorage.getItem(KEY + ':' + state.idx) || ''; } catch (e) {}
+  document.getElementById('essay').value = saved;
+  countWords();
+  try { localStorage.setItem(KEY + ':idx', String(state.idx)); } catch (e) {}
+}
+function fmt(s) { return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+function tick() {
+  if (state.left > 0) { state.left--; }
+  document.getElementById('timer').textContent = fmt(state.left);
+  if (state.left <= 0) { pause(); }
+}
+function pause() {
+  state.running = false;
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
+}
+function countWords() {
+  var v = document.getElementById('essay').value.trim();
+  document.getElementById('word-count').textContent = (v ? v.split(/\s+/).length : 0) + ' words';
+}
+document.getElementById('new-prompt').addEventListener('click', function () {
+  state.idx = (state.idx + 1) % PROMPTS.length;
+  showPrompt();
+});
+document.getElementById('timer-start').addEventListener('click', function () {
+  if (!state.running) { state.running = true; state.timer = setInterval(tick, 1000); }
+});
+document.getElementById('timer-pause').addEventListener('click', pause);
+document.getElementById('timer-reset').addEventListener('click', function () {
+  pause(); state.left = 30 * 60;
+  document.getElementById('timer').textContent = fmt(state.left);
+});
+document.getElementById('essay').addEventListener('input', function () {
+  countWords();
+  try { localStorage.setItem(KEY + ':' + state.idx, this.value); } catch (e) {}
+});
+document.getElementById('clear-draft').addEventListener('click', function () {
+  document.getElementById('essay').value = '';
+  countWords();
+  try { localStorage.removeItem(KEY + ':' + state.idx); } catch (e) {}
+});
+showPrompt();
+</script>
+</body>
+</html>
