@@ -280,6 +280,13 @@
    "category": "Language Arts",
    "chapter": "GRE General Test",
    "pie": true
+  },
+  {
+   "file": "sentence-construction.json",
+   "title": "Sentence Construction",
+   "note": "60 questions · counted measures",
+   "category": "Language Arts",
+   "chapter": "Sentence Construction"
   }
  ]
 }

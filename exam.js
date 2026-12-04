@@ -469,6 +469,39 @@ function renderAnswered() {
 function show() {
   const q = exam.questions[idx];
   document.getElementById('progress').textContent = 'Question ' + (idx + 1) + ' of ' + exam.questions.length;
+  // Teaching blocks (Language Arts divergence, Dec 3, 2026): a file
+  // may carry a "teaching" map {topic: text} — the measure, the
+  // counting rule, and a worked example, shown above the question
+  // for that topic. Files without teaching data are unaffected.
+  var tBox = document.getElementById('teaching-box');
+  if (exam.teaching) {
+    if (!tBox) {
+      tBox = document.createElement('div');
+      tBox.id = 'teaching-box';
+      tBox.style.cssText = 'border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;margin:10px 0;white-space:pre-line;background:#f8fafc';
+      var qt = document.getElementById('question-text');
+      qt.parentNode.insertBefore(tBox, qt);
+    }
+    tBox.textContent = exam.teaching[q.topic] || '';
+    tBox.hidden = !exam.teaching[q.topic];
+    // Source folder link (Dec 3, 2026): a file may name the Drive
+    // folder its material comes from; the link rides under the
+    // teaching block on every question of that file.
+    var sf = document.getElementById('source-folder-link');
+    if (exam.sourceFolder) {
+      if (!sf) {
+        sf = document.createElement('p');
+        sf.id = 'source-folder-link';
+        var a = document.createElement('a');
+        a.target = '_blank'; a.rel = 'noopener';
+        sf.appendChild(a);
+        tBox.parentNode.insertBefore(sf, tBox.nextSibling);
+      }
+      sf.firstChild.textContent = exam.sourceFolder.label;
+      sf.firstChild.href = exam.sourceFolder.url;
+      sf.hidden = false;
+    } else if (sf) { sf.hidden = true; }
+  } else if (tBox) { tBox.hidden = true; }
   document.getElementById('question-text').textContent = q.question;
   document.getElementById('source-line').textContent = q.source ? 'Deck: ' + q.source : '';
   const tb = document.getElementById('topic-bar');

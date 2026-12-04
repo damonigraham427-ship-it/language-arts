@@ -1,0 +1,856 @@
+{
+ "teaching": {
+  "Word Counts": "THE MEASURE: the number of words in a sentence.\nHOW TO COUNT: split the sentence on its spaces. A hyphenated word (well-trained, state-of-the-art, 24-hour) counts as ONE word. A contraction (don’t, it’s) counts as ONE word. A number written in digits counts as one word.\nWORKED EXAMPLE: \"The well-trained dog didn’t bark.\" → The(1) well-trained(2) dog(3) didn’t(4) bark(5) = 5 words.",
+  "Clauses": "THE MEASURE: clauses — each clause is a subject plus a FINITE verb (a verb form that carries tense: ran, is running, has run).\nINDEPENDENT clause: can stand alone as a sentence. DEPENDENT clause: opens with a subordinator (because, when, if, although, since, while) or a relative word (that, which, who) and cannot stand alone.\nNOT clauses: participles (Running late, …) and infinitives (To win, …) — no finite verb.\nCOUNTING RULE: count the finite verb groups; every clause has exactly one.\nWORKED EXAMPLE: \"When the rain stopped, the children ran outside.\" → stopped (dependent) + ran (independent) = 2 clauses.",
+  "Grammatical Units": "THE MEASURE: phrases and clauses — the building units inside a sentence.\nA PHRASE is a group of words with no finite verb, doing one job. PREPOSITIONAL phrase: preposition + its object (in the morning, on the desk). NOUN phrase: a noun with its modifiers (the tired nurse). VERB phrase: auxiliaries + main verb (has been working = 3 words).\nA FRAGMENT is a piece with phrases but no independent clause.\nWORKED EXAMPLE: \"The tired nurse in the white coat checked the chart.\" → prepositional phrases: 1 (in the white coat); noun phrases: 3; verb phrase: checked.",
+  "T-Units & Length": "THE MEASURE: the T-unit — one independent clause plus everything attached to it (dependent clauses and phrases ride inside it).\nAn \"and\" or \"but\" joining two independent clauses STARTS a new T-unit. WORDS PER T-UNIT = total words ÷ T-units. WORDS PER SENTENCE = total words ÷ sentences.\nWORKED EXAMPLE: \"The crew reached the site. They unloaded the gear, and they checked the radios.\" → T-units: 1 + 2 = 3; words: 5 + 9 = 14; words per T-unit = 14 ÷ 3 ≈ 4.7.",
+  "Quantitative Semantics of Clauses": "THE MODEL: your CRMJ 100 quantitative semantics (Grammar Layers + Quantitative Explanation of Events, in the \"13. Essay skills\" folder).\nTHE COUNTS: total sentences; MEANING UNITS (ideas); KEY TERMS; ambiguous terms.\nTHE MEASURES: SEMANTIC DENSITY = meaning units ÷ sentences. CLARITY SCORE = clear meaning units ÷ total meaning units. AMBIGUITY RATE = ambiguous ÷ key terms (one of your analyses) or ambiguous ÷ total semantic units (the other) — the denominator is part of the measure. PRECISION RATIO = precise key terms ÷ key terms. CONCEPT DISTRIBUTION = a cluster’s meaning units ÷ all meaning units. TEMPORAL DISTRIBUTION = past/present/future references as shares of all time references. COHESION rises with repeated anchor terms.\nWORKED EXAMPLE (your own paragraph’s analysis): 12 sentences, 29 meaning units → density 29 ÷ 12 ≈ 2.42 ideas per sentence; 22 of 29 units clear → clarity 76%.",
+  "Build to Spec": "THE TASK: a SPEC is a set of numbers a sentence must hit exactly — words, clauses, phrases.\nHOW TO CHECK a candidate: count its words (Topic 1 rules), count its clauses (finite verb groups), count the named phrases. The match must hit EVERY number in the spec; missing one number by one is a miss.\nWORKED EXAMPLE: spec \"exactly 6 words, 1 prepositional phrase\" → \"The dog slept on the porch.\" = 6 words, 1 prepositional phrase (on the porch). Match."
+ },
+ "sourceFolder": {
+  "label": "Source folder: 13. Essay skills (Drive)",
+  "url": "https://drive.google.com/drive/folders/1wQ2H4Qn9_VqrSiXrXVQfNImdOnTrAqlH"
+ },
+ "questions": [
+  {
+   "question": "How many words are in this sentence? \"The well-trained dog didn't bark at the mail carrier.\"",
+   "choices": [
+    "7 words",
+    "8 words",
+    "9 words",
+    "10 words"
+   ],
+   "answer": 2,
+   "explanation": "Count by the rule: The(1) well-trained(2) dog(3) didn't(4) bark(5) at(6) the(7) mail(8) carrier(9). A hyphenated word counts as one word, and a contraction counts as one word.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Word Counts",
+   "topic_n": 1
+  },
+  {
+   "question": "How many words are in this sentence? \"She can't believe it's already mid-October.\"",
+   "choices": [
+    "5 words",
+    "6 words",
+    "7 words",
+    "8 words"
+   ],
+   "answer": 1,
+   "explanation": "She(1) can't(2) believe(3) it's(4) already(5) mid-October(6). Contractions and hyphenated words each count as one.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Word Counts",
+   "topic_n": 1
+  },
+  {
+   "question": "Which sentence has exactly 9 words?",
+   "choices": [
+    "The engineer checked the old bridge twice before the inspection.",
+    "Maria gave her brother a ride to the station.",
+    "The students in the back row could not hear the speaker at all.",
+    "He locked the door and turned off the porch light."
+   ],
+   "answer": 1,
+   "explanation": "Count each: sentence 1 = 10 words; sentence 2: Maria(1) gave(2) her(3) brother(4) a(5) ride(6) to(7) the(8) station(9) = 9; sentence 3 = 13; sentence 4 = 11.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Word Counts",
+   "topic_n": 1
+  },
+  {
+   "question": "How many words are in this sentence? \"Twenty-one students signed up for the state-of-the-art lab.\"",
+   "choices": [
+    "8 words",
+    "9 words",
+    "10 words",
+    "11 words"
+   ],
+   "answer": 0,
+   "explanation": "Twenty-one(1) students(2) signed(3) up(4) for(5) the(6) state-of-the-art(7) lab(8). Each hyphenated form counts as one word, however many parts it has.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Word Counts",
+   "topic_n": 1
+  },
+  {
+   "question": "Which sentence has exactly 6 words?",
+   "choices": [
+    "The committee postponed the vote.",
+    "Birds gather at dawn near water.",
+    "The old lighthouse keeper climbed the stairs slowly.",
+    "We don't know yet."
+   ],
+   "answer": 1,
+   "explanation": "Sentence 1 = 5 words; sentence 2: Birds(1) gather(2) at(3) dawn(4) near(5) water(6) = 6; sentence 3 = 8; sentence 4 = 4 (don't counts as one).",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Word Counts",
+   "topic_n": 1
+  },
+  {
+   "question": "How many words are in this sentence? \"It's a well-known fact that re-entry burns up most meteors.\"",
+   "choices": [
+    "9 words",
+    "10 words",
+    "11 words",
+    "12 words"
+   ],
+   "answer": 1,
+   "explanation": "It's(1) a(2) well-known(3) fact(4) that(5) re-entry(6) burns(7) up(8) most(9) meteors(10).",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Word Counts",
+   "topic_n": 1
+  },
+  {
+   "question": "Which sentence has exactly 12 words?",
+   "choices": [
+    "The nurse checked the chart, washed her hands, and entered the room.",
+    "Because the road was icy, the buses ran two hours late.",
+    "The farmer planted corn in the lower field this spring.",
+    "You'll find the keys in the second drawer on the left."
+   ],
+   "answer": 0,
+   "explanation": "Sentence 1: The(1) nurse(2) checked(3) the(4) chart(5) washed(6) her(7) hands(8) and(9) entered(10) the(11) room(12) = 12. Sentence 2 = 11, sentence 3 = 10, sentence 4 = 11 (You'll counts as one).",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Word Counts",
+   "topic_n": 1
+  },
+  {
+   "question": "How many words are in this sentence? \"Don't touch the mother-in-law's prize-winning roses.\"",
+   "choices": [
+    "5 words",
+    "6 words",
+    "7 words",
+    "8 words"
+   ],
+   "answer": 1,
+   "explanation": "Don't(1) touch(2) the(3) mother-in-law's(4) prize-winning(5) roses(6). Hyphenated words and contractions each count as one.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Word Counts",
+   "topic_n": 1
+  },
+  {
+   "question": "Which sentence has exactly 5 words?",
+   "choices": [
+    "The train left without us.",
+    "She sells seashells by the shore.",
+    "The well-known author signed many books.",
+    "It's raining hard again today, unfortunately."
+   ],
+   "answer": 0,
+   "explanation": "Sentence 1: The(1) train(2) left(3) without(4) us(5) = 5. Sentence 2 = 6, sentence 3 = 6, sentence 4 = 6.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Word Counts",
+   "topic_n": 1
+  },
+  {
+   "question": "How many words are in this sentence? \"The 24-hour clinic treated 3 walk-in patients overnight.\"",
+   "choices": [
+    "7 words",
+    "8 words",
+    "9 words",
+    "10 words"
+   ],
+   "answer": 1,
+   "explanation": "The(1) 24-hour(2) clinic(3) treated(4) 3(5) walk-in(6) patients(7) overnight(8). A number written as digits counts as one word; hyphenated forms count as one.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Word Counts",
+   "topic_n": 1
+  },
+  {
+   "question": "How many clauses are in this sentence? \"When the rain stopped, the children ran outside, and the dog followed them.\"",
+   "choices": [
+    "1 clause",
+    "2 clauses",
+    "3 clauses",
+    "4 clauses"
+   ],
+   "answer": 2,
+   "explanation": "Three finite verb groups: \"stopped\" (dependent clause: When the rain stopped), \"ran\" (independent), \"followed\" (independent). Total = 3 clauses: 1 dependent + 2 independent.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Clauses",
+   "topic_n": 2
+  },
+  {
+   "question": "Which sentence has exactly 1 independent clause and 1 dependent clause?",
+   "choices": [
+    "The committee approved the new budget on Tuesday.",
+    "Because the bridge was closed, traffic backed up for miles.",
+    "The sun came out, and the snow began to melt.",
+    "When the rain stopped, the children ran outside, and the dog followed them."
+   ],
+   "answer": 1,
+   "explanation": "Sentence 2: \"Because the bridge was closed\" is dependent; \"traffic backed up for miles\" is independent. Sentence 1 is simple (1 independent only), sentence 3 is compound (2 independent), sentence 4 has 3 clauses.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Clauses",
+   "topic_n": 2
+  },
+  {
+   "question": "By the numbers, what kind of sentence is this? \"Because the bridge was closed, traffic backed up for miles.\"",
+   "choices": [
+    "Simple — 1 independent clause",
+    "Compound — 2+ independent clauses",
+    "Complex — 1 independent + at least 1 dependent",
+    "Fragment — no independent clause"
+   ],
+   "answer": 2,
+   "explanation": "It has 1 independent clause (\"traffic backed up for miles\") and 1 dependent clause (\"Because the bridge was closed\"). One independent plus a dependent = complex.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Clauses",
+   "topic_n": 2
+  },
+  {
+   "question": "How many DEPENDENT clauses are in this sentence? \"Although the team practiced daily, they lost the final game, but their coach praised their effort.\"",
+   "choices": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 1,
+   "explanation": "Only \"Although the team practiced daily\" is dependent. \"They lost the final game\" and \"their coach praised their effort\" are independent. Dependent count = 1.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Clauses",
+   "topic_n": 2
+  },
+  {
+   "question": "How many clauses are in this sentence? \"Running late, the engineer skipped the safety briefing.\"",
+   "choices": [
+    "1 clause",
+    "2 clauses",
+    "3 clauses",
+    "4 clauses"
+   ],
+   "answer": 0,
+   "explanation": "\"Running late\" is a participial phrase — \"running\" is not a finite verb, so it is not a clause. The only clause is \"the engineer skipped the safety briefing.\" Total = 1.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Clauses",
+   "topic_n": 2
+  },
+  {
+   "question": "Which sentence is COMPOUND (2 or more independent clauses, 0 dependent)?",
+   "choices": [
+    "The book that I borrowed from Ana explains the whole process.",
+    "The sun came out, and the snow began to melt.",
+    "Because the bridge was closed, traffic backed up for miles.",
+    "The committee approved the new budget on Tuesday."
+   ],
+   "answer": 1,
+   "explanation": "Sentence 2 joins two independent clauses with \"and\": \"The sun came out\" + \"the snow began to melt,\" with no dependent clause. Sentence 1 and 3 are complex; sentence 4 is simple.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Clauses",
+   "topic_n": 2
+  },
+  {
+   "question": "How many INDEPENDENT clauses are in this sentence? \"The book that I borrowed from Ana explains the whole process.\"",
+   "choices": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 1,
+   "explanation": "One independent clause: \"The book ... explains the whole process.\" The clause \"that I borrowed from Ana\" is dependent (a relative clause). Independent count = 1.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Clauses",
+   "topic_n": 2
+  },
+  {
+   "question": "How many clauses are in this sentence? \"To win the grant, the lab hired two more researchers.\"",
+   "choices": [
+    "1 clause",
+    "2 clauses",
+    "3 clauses",
+    "4 clauses"
+   ],
+   "answer": 0,
+   "explanation": "\"To win the grant\" is an infinitive phrase — \"to win\" is not a finite verb. The only clause is \"the lab hired two more researchers.\" Total = 1.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Clauses",
+   "topic_n": 2
+  },
+  {
+   "question": "Which sentence has 3 clauses?",
+   "choices": [
+    "The committee approved the new budget on Tuesday.",
+    "Because the bridge was closed, traffic backed up for miles.",
+    "The sun came out, and the snow began to melt.",
+    "Although the team practiced daily, they lost the final game, but their coach praised their effort."
+   ],
+   "answer": 3,
+   "explanation": "Sentence 4 has three finite verb groups: practiced (dependent), lost (independent), praised (independent) = 3 clauses. The others have 1, 2, and 2.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Clauses",
+   "topic_n": 2
+  },
+  {
+   "question": "By the numbers, what kind of sentence is this? \"The committee approved the new budget on Tuesday.\"",
+   "choices": [
+    "Simple — 1 independent clause, 0 dependent",
+    "Compound — 2+ independent clauses",
+    "Complex — 1 independent + at least 1 dependent",
+    "Compound-complex — 2+ independent + at least 1 dependent"
+   ],
+   "answer": 0,
+   "explanation": "One finite verb group (\"approved\"), one independent clause, no dependent clause = simple.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Clauses",
+   "topic_n": 2
+  },
+  {
+   "question": "How many prepositional phrases are in this sentence? \"In the morning, the crew from Dallas repaired the broken pump with great care.\"",
+   "choices": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "explanation": "Three: \"In the morning,\" \"from Dallas,\" and \"with great care.\" Each starts with a preposition and ends with its object.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Grammatical Units",
+   "topic_n": 3
+  },
+  {
+   "question": "How many prepositional phrases are in this sentence? \"The tired nurse in the white coat checked the chart.\"",
+   "choices": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 1,
+   "explanation": "One: \"in the white coat.\" The rest of the sentence is noun phrases and the verb phrase \"checked.\"",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Grammatical Units",
+   "topic_n": 3
+  },
+  {
+   "question": "Which of these is a FRAGMENT, judged by unit structure?",
+   "choices": [
+    "The tired nurse in the white coat checked the chart.",
+    "She has been working at the station since June.",
+    "After the long meeting in the main office.",
+    "The students in the back row were listening to the lecture."
+   ],
+   "answer": 2,
+   "explanation": "\"After the long meeting in the main office\" has phrases and a dependent-clause opener but no independent clause — no subject with a finite verb standing alone. The others each have one independent clause.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Grammatical Units",
+   "topic_n": 3
+  },
+  {
+   "question": "How many words are in the verb phrase of this sentence? \"She has been working at the station since June.\"",
+   "choices": [
+    "1 word",
+    "2 words",
+    "3 words",
+    "4 words"
+   ],
+   "answer": 2,
+   "explanation": "The verb phrase is \"has been working\" = 3 words (two auxiliaries + the main verb). \"At the station\" and \"since June\" are prepositional phrases, not part of the verb phrase.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Grammatical Units",
+   "topic_n": 3
+  },
+  {
+   "question": "How many prepositional phrases are in this sentence? \"The students in the back row were listening to the lecture.\"",
+   "choices": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": "Two: \"in the back row\" and \"to the lecture.\"",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Grammatical Units",
+   "topic_n": 3
+  },
+  {
+   "question": "How many noun phrases are in this sentence? \"The tired nurse in the white coat checked the chart.\"",
+   "choices": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "explanation": "Three: \"The tired nurse\" (subject), \"the white coat\" (object of the preposition), and \"the chart\" (object of the verb). A noun phrase is a noun with its modifiers, wherever it sits.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Grammatical Units",
+   "topic_n": 3
+  },
+  {
+   "question": "Which sentence has exactly 2 prepositional phrases?",
+   "choices": [
+    "The tired nurse in the white coat checked the chart.",
+    "In the morning, the crew from Dallas repaired the broken pump with great care.",
+    "The students in the back row were listening to the lecture.",
+    "The dog slept."
+   ],
+   "answer": 2,
+   "explanation": "Sentence 3 has \"in the back row\" and \"to the lecture\" = 2. Sentence 1 has 1, sentence 2 has 3, sentence 4 has 0.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Grammatical Units",
+   "topic_n": 3
+  },
+  {
+   "question": "A sentence must contain at least one of which unit to be a complete sentence?",
+   "choices": [
+    "A prepositional phrase",
+    "An independent clause",
+    "A noun phrase with an adjective",
+    "Three or more phrases"
+   ],
+   "answer": 1,
+   "explanation": "A complete sentence needs an independent clause — a subject with a finite verb that can stand alone. Phrases alone, however many, make a fragment.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Grammatical Units",
+   "topic_n": 3
+  },
+  {
+   "question": "How many prepositional phrases are in this sentence? \"The report on the desk in the office belongs to Maria.\"",
+   "choices": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "explanation": "Three: \"on the desk,\" \"in the office,\" and \"to Maria.\" Prepositional phrases can nest inside each other’s noun phrases and still each count once.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Grammatical Units",
+   "topic_n": 3
+  },
+  {
+   "question": "Which sentence has a verb phrase of exactly 2 words?",
+   "choices": [
+    "She has been working at the station since June.",
+    "The crew repaired the pump quickly.",
+    "She was working at the station.",
+    "The students listened to the lecture."
+   ],
+   "answer": 2,
+   "explanation": "Sentence 3: \"was working\" = 2 words (auxiliary + main verb). Sentence 1 has 3 (\"has been working\"); sentences 2 and 4 have 1 each (\"repaired,\" \"listened\").",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Grammatical Units",
+   "topic_n": 3
+  },
+  {
+   "question": "Passage: \"The crew reached the site at dawn. They unloaded the gear, and they checked the radios because the storm had knocked out the tower.\" How many T-units are in this passage?",
+   "choices": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": "A T-unit is one independent clause with everything attached to it. Sentence 1 = 1 T-unit. Sentence 2 has 2 independent clauses (\"They unloaded the gear\" / \"they checked the radios\") = 2 T-units; the because-clause rides inside the second. Total = 3.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "T-Units & Length",
+   "topic_n": 4
+  },
+  {
+   "question": "Passage: \"The crew reached the site at dawn. They unloaded the gear, and they checked the radios because the storm had knocked out the tower.\" How many words per T-unit, on average?",
+   "choices": [
+    "8.0",
+    "9.0",
+    "10.0",
+    "11.0"
+   ],
+   "answer": 0,
+   "explanation": "The passage has 24 words (7 + 17) and 3 T-units. 24 ÷ 3 = 8.0 words per T-unit.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "T-Units & Length",
+   "topic_n": 4
+  },
+  {
+   "question": "Passage: \"When the bell rang, the students left. The teacher stayed behind. She locked the door.\" How many T-units are in this passage?",
+   "choices": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": "Sentence 1: 1 independent clause (the when-clause attaches to it) = 1 T-unit. Sentences 2 and 3: 1 each. Total = 3.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "T-Units & Length",
+   "topic_n": 4
+  },
+  {
+   "question": "Passage: \"When the bell rang, the students left. The teacher stayed behind. She locked the door.\" How many words per sentence, on average?",
+   "choices": [
+    "5.0",
+    "6.0",
+    "7.0",
+    "8.0"
+   ],
+   "answer": 0,
+   "explanation": "The passage has 15 words (7 + 4 + 4) in 3 sentences. 15 ÷ 3 = 5.0 words per sentence.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "T-Units & Length",
+   "topic_n": 4
+  },
+  {
+   "question": "Which passage is DENSER by words per T-unit? Passage A: \"When the bell rang, the students left. The teacher stayed behind. She locked the door.\" Passage B: \"The crew reached the site at dawn. They unloaded the gear, and they checked the radios because the storm had knocked out the tower.\"",
+   "choices": [
+    "Passage A",
+    "Passage B",
+    "They are equal",
+    "It cannot be computed from the text"
+   ],
+   "answer": 1,
+   "explanation": "PLACEHOLDER — computed by the verifier from both passages.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "T-Units & Length",
+   "topic_n": 4
+  },
+  {
+   "question": "A T-unit always contains exactly one of which unit?",
+   "choices": [
+    "One dependent clause",
+    "One independent clause",
+    "One prepositional phrase",
+    "One sentence"
+   ],
+   "answer": 1,
+   "explanation": "A T-unit is built on exactly one independent clause; dependent clauses and phrases attach to it and do not start a new T-unit.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "T-Units & Length",
+   "topic_n": 4
+  },
+  {
+   "question": "Passage: \"The dog barked. The cat ran. The bird flew away.\" How many T-units, and how many words per T-unit?",
+   "choices": [
+    "3 T-units, about 3.3 words each",
+    "3 T-units, 3.0 words each",
+    "1 T-unit, 10 words",
+    "3 T-units, 10 words each"
+   ],
+   "answer": 0,
+   "explanation": "Each sentence is 1 T-unit (1 independent clause each) = 3 T-units. Words: 3 + 3 + 4 = 10. 10 ÷ 3 ≈ 3.3 words per T-unit.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "T-Units & Length",
+   "topic_n": 4
+  },
+  {
+   "question": "Passage: \"The crew reached the site at dawn. They unloaded the gear, and they checked the radios because the storm had knocked out the tower.\" How many sentences are in this passage?",
+   "choices": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": "Two end marks, two sentences. (The second sentence still holds 2 T-units — sentences and T-units are different counts.)",
+   "source": "Sentence Construction — counted measures",
+   "topic": "T-Units & Length",
+   "topic_n": 4
+  },
+  {
+   "question": "If a 40-word passage has 4 T-units, its words per T-unit are:",
+   "choices": [
+    "4.0",
+    "8.0",
+    "10.0",
+    "44.0"
+   ],
+   "answer": 2,
+   "explanation": "40 words ÷ 4 T-units = 10.0 words per T-unit.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "T-Units & Length",
+   "topic_n": 4
+  },
+  {
+   "question": "Passage: \"When the bell rang, the students left. The teacher stayed behind. She locked the door.\" How many words per T-unit, on average?",
+   "choices": [
+    "5.0",
+    "6.0",
+    "7.0",
+    "8.0"
+   ],
+   "answer": 0,
+   "explanation": "The passage has 15 words and 3 T-units. 15 ÷ 3 = 5.0 words per T-unit.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "T-Units & Length",
+   "topic_n": 4
+  },
+  {
+   "question": "Spec: exactly 9 words, 1 clause. Which sentence matches?",
+   "choices": [
+    "Maria gave her brother a ride to the station.",
+    "The sun came out, and the snow began to melt.",
+    "Birds gather at dawn near water.",
+    "The old lighthouse keeper climbed the stairs slowly."
+   ],
+   "answer": 0,
+   "explanation": "Sentence 1: 9 words, 1 clause (one finite verb, \"gave\"). Sentence 2 has 2 clauses; sentences 3 and 4 have 6 and 8 words.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Build to Spec",
+   "topic_n": 6
+  },
+  {
+   "question": "Spec: exactly 2 clauses, 1 independent + 1 dependent. Which sentence matches?",
+   "choices": [
+    "The committee approved the new budget on Tuesday.",
+    "Because the bridge was closed, traffic backed up for miles.",
+    "The sun came out, and the snow began to melt.",
+    "When the rain stopped, the children ran outside, and the dog followed them."
+   ],
+   "answer": 1,
+   "explanation": "Sentence 2: dependent \"Because the bridge was closed\" + independent \"traffic backed up for miles.\" Sentence 1 has 1 clause, sentence 3 has 2 independent, sentence 4 has 3 clauses.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Build to Spec",
+   "topic_n": 6
+  },
+  {
+   "question": "Spec: exactly 8 words and exactly 2 prepositional phrases. Which sentence matches?",
+   "choices": [
+    "The students in the back row were listening.",
+    "The tired nurse in the white coat checked the chart.",
+    "She has been working at the station since June.",
+    "The dog slept on the porch at night."
+   ],
+   "answer": 3,
+   "explanation": "Sentence 4: 8 words and 2 prepositional phrases (\"on the porch,\" \"at night\"). Sentence 1 has 8 words but only 1 prepositional phrase; sentence 2 has 10 words; sentence 3 has 9 words.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Build to Spec",
+   "topic_n": 6
+  },
+  {
+   "question": "Spec: exactly 3 clauses. Which sentence matches?",
+   "choices": [
+    "The book that I borrowed from Ana explains the whole process.",
+    "Although the team practiced daily, they lost the final game, but their coach praised their effort.",
+    "Because the bridge was closed, traffic backed up for miles.",
+    "To win the grant, the lab hired two more researchers."
+   ],
+   "answer": 1,
+   "explanation": "Sentence 2 has 3 finite verb groups: practiced, lost, praised. The others have 2, 2, and 1.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Build to Spec",
+   "topic_n": 6
+  },
+  {
+   "question": "Combine into ONE complex sentence (1 independent + 1 dependent clause): \"The rain stopped.\" + \"The children ran outside.\" Which combination does it?",
+   "choices": [
+    "The rain stopped, and the children ran outside.",
+    "When the rain stopped, the children ran outside.",
+    "The children ran outside and played.",
+    "Stopping, the children ran outside."
+   ],
+   "answer": 1,
+   "explanation": "Sentence 2 is complex: dependent \"When the rain stopped\" + independent \"the children ran outside.\" Sentence 1 is compound (2 independent), sentence 3 has 1 clause, sentence 4 has 1 clause (\"Stopping\" is a phrase).",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Build to Spec",
+   "topic_n": 6
+  },
+  {
+   "question": "Spec: exactly 6 words, 1 clause, exactly 1 prepositional phrase. Which sentence matches?",
+   "choices": [
+    "The dog slept on the porch.",
+    "The train left early today.",
+    "Cats sleep all day long.",
+    "Birds gather at dawn near water."
+   ],
+   "answer": 0,
+   "explanation": "Sentence 1: 6 words, 1 clause, 1 prepositional phrase (\"on the porch\"). Sentence 2: 5 words, 0 phrases. Sentence 3: 5 words. Sentence 4: 6 words but 2 prepositional phrases (\"at dawn,\" \"near water\").",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Build to Spec",
+   "topic_n": 6
+  },
+  {
+   "question": "Spec: exactly 10 words and 1 clause. Which sentence matches?",
+   "choices": [
+    "The engineer checked the old bridge twice before the inspection.",
+    "The sun came out, and the snow began to melt.",
+    "Maria gave her brother a ride to the station.",
+    "He locked the door and turned off the porch light quickly."
+   ],
+   "answer": 0,
+   "explanation": "Sentence 1: 10 words, 1 clause. Sentence 2 has 10 words but 2 clauses; sentence 3 has 9 words; sentence 4 has 11 words.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Build to Spec",
+   "topic_n": 6
+  },
+  {
+   "question": "Spec: a dependent-clause ratio of exactly 0.5. Which sentence matches?",
+   "choices": [
+    "The committee approved the new budget on Tuesday.",
+    "The sun came out, and the snow began to melt.",
+    "Because the bridge was closed, traffic backed up for miles.",
+    "When the rain stopped, the children ran outside, and the dog followed them."
+   ],
+   "answer": 2,
+   "explanation": "Sentence 3: 1 dependent of 2 clauses = 0.5. Sentence 1: 0 of 1 = 0.0. Sentence 2: 0 of 2 = 0.0. Sentence 4: 1 of 3 = 0.33.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Build to Spec",
+   "topic_n": 6
+  },
+  {
+   "question": "Spec: exactly 7 words and a verb phrase of exactly 3 words. Which sentence matches?",
+   "choices": [
+    "She has been working at the station.",
+    "She has worked at the station for years.",
+    "She worked at the station for many years.",
+    "She has been working hard today."
+   ],
+   "answer": 0,
+   "explanation": "Sentence 1: 7 words, and its verb phrase \"has been working\" is exactly 3 words. Sentence 2 has 8 words and a 2-word verb phrase; sentence 3 has 8 words and a 1-word verb phrase; sentence 4 has a 3-word verb phrase but only 6 words.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Build to Spec",
+   "topic_n": 6
+  },
+  {
+   "question": "Spec: exactly 2 T-units in one sentence. Which sentence matches?",
+   "choices": [
+    "The committee approved the new budget on Tuesday.",
+    "The sun came out, and the snow began to melt.",
+    "Because the bridge was closed, traffic backed up for miles.",
+    "The book that I borrowed from Ana explains the whole process."
+   ],
+   "answer": 1,
+   "explanation": "A sentence holds 2 T-units only when it holds 2 independent clauses: sentence 2 (\"The sun came out\" / \"the snow began to melt\"). The complex sentences hold 1 T-unit each — the dependent clause rides inside it.",
+   "source": "Sentence Construction — counted measures",
+   "topic": "Build to Spec",
+   "topic_n": 6
+  },
+  {
+   "question": "From your CRMJ 100 analysis: a passage has 12 sentences and 29 meaning units (ideas). What is its SEMANTIC DENSITY (ideas per sentence)?",
+   "choices": [
+    "2.42 ideas per sentence",
+    "2.24 ideas per sentence",
+    "3.42 ideas per sentence",
+    "1.42 ideas per sentence"
+   ],
+   "answer": 0,
+   "explanation": "Semantic density = meaning units ÷ sentences = 29 ÷ 12 ≈ 2.42 ideas per sentence. (Your \"Quantitative Explanation of Events\" analysis.)",
+   "source": "CRMJ 100 Quantitative semantics — Grammar Layers + Quantitative Explanation of Events (Drive: 13. Essay skills)",
+   "topic": "Quantitative Semantics of Clauses",
+   "topic_n": 5
+  },
+  {
+   "question": "From the same analysis: of the 29 meaning units, 22 are clear. What is the CLARITY SCORE?",
+   "choices": [
+    "76%",
+    "24%",
+    "50%",
+    "29%"
+   ],
+   "answer": 0,
+   "explanation": "Clarity score = clear meaning units ÷ total meaning units = 22 ÷ 29 ≈ 76%.",
+   "source": "CRMJ 100 Quantitative semantics — Grammar Layers + Quantitative Explanation of Events (Drive: 13. Essay skills)",
+   "topic": "Quantitative Semantics of Clauses",
+   "topic_n": 5
+  },
+  {
+   "question": "From the same analysis: 7 of the 24 key terms are ambiguous. What is the AMBIGUITY RATE, as that analysis computes it?",
+   "choices": [
+    "29%",
+    "7%",
+    "24%",
+    "76%"
+   ],
+   "answer": 0,
+   "explanation": "That analysis computes ambiguity rate = ambiguous terms ÷ key terms = 7 ÷ 24 ≈ 29%.",
+   "source": "CRMJ 100 Quantitative semantics — Grammar Layers + Quantitative Explanation of Events (Drive: 13. Essay skills)",
+   "topic": "Quantitative Semantics of Clauses",
+   "topic_n": 5
+  },
+  {
+   "question": "Your Grammar Layers analysis computes ambiguity a second way: 3 ambiguous phrases out of 30 total semantic units. What rate does that give?",
+   "choices": [
+    "10%",
+    "3%",
+    "30%",
+    "33%"
+   ],
+   "answer": 0,
+   "explanation": "Ambiguity rate = ambiguous ÷ total semantic units = 3 ÷ 30 = 10%. Your two analyses use two different denominators — key terms in one, total semantic units in the other — so the same text can carry a 29% and a 10% figure. The denominator is part of the measure.",
+   "source": "CRMJ 100 Quantitative semantics — Grammar Layers + Quantitative Explanation of Events (Drive: 13. Essay skills)",
+   "topic": "Quantitative Semantics of Clauses",
+   "topic_n": 5
+  },
+  {
+   "question": "From the same analysis: 12 of the 24 key terms are precise. What is the PRECISION RATIO?",
+   "choices": [
+    "50%",
+    "24%",
+    "12%",
+    "76%"
+   ],
+   "answer": 0,
+   "explanation": "Precision ratio = precise key terms ÷ key terms = 12 ÷ 24 = 50%.",
+   "source": "CRMJ 100 Quantitative semantics — Grammar Layers + Quantitative Explanation of Events (Drive: 13. Essay skills)",
+   "topic": "Quantitative Semantics of Clauses",
+   "topic_n": 5
+  },
+  {
+   "question": "A second passage in Grammar Layers: 10 sentences carrying about 18 distinct ideas. Its semantic density is:",
+   "choices": [
+    "1.8 ideas per sentence",
+    "0.8 ideas per sentence",
+    "2.8 ideas per sentence",
+    "18 ideas per sentence"
+   ],
+   "answer": 0,
+   "explanation": "18 ÷ 10 = 1.8 ideas per sentence — the figure your Grammar Layers analysis reports.",
+   "source": "CRMJ 100 Quantitative semantics — Grammar Layers + Quantitative Explanation of Events (Drive: 13. Essay skills)",
+   "topic": "Quantitative Semantics of Clauses",
+   "topic_n": 5
+  },
+  {
+   "question": "Which formula defines SEMANTIC DENSITY in your model?",
+   "choices": [
+    "Meaning units ÷ sentences",
+    "Sentences ÷ meaning units",
+    "Ambiguous terms ÷ key terms",
+    "Clear units ÷ total units"
+   ],
+   "answer": 0,
+   "explanation": "Density counts how much meaning each sentence carries: meaning units (ideas) divided by sentences. The third formula is the ambiguity rate; the fourth is the clarity score.",
+   "source": "CRMJ 100 Quantitative semantics — Grammar Layers + Quantitative Explanation of Events (Drive: 13. Essay skills)",
+   "topic": "Quantitative Semantics of Clauses",
+   "topic_n": 5
+  },
+  {
+   "question": "In your analysis, career content holds 12 of the 29 meaning units. What share of the passage is that (concept distribution)?",
+   "choices": [
+    "About 41%",
+    "About 29%",
+    "About 12%",
+    "About 59%"
+   ],
+   "answer": 0,
+   "explanation": "12 ÷ 29 ≈ 41% — the share your analysis reports for the career concept, the largest single cluster.",
+   "source": "CRMJ 100 Quantitative semantics — Grammar Layers + Quantitative Explanation of Events (Drive: 13. Essay skills)",
+   "topic": "Quantitative Semantics of Clauses",
+   "topic_n": 5
+  },
+  {
+   "question": "Grammar Layers’ temporal count of your paragraph: past 4 references, present 8, future 6. What share is PRESENT?",
+   "choices": [
+    "44%",
+    "22%",
+    "34%",
+    "50%"
+   ],
+   "answer": 0,
+   "explanation": "Total references = 4 + 8 + 6 = 18. Present share = 8 ÷ 18 ≈ 44% — the table in Grammar Layers.",
+   "source": "CRMJ 100 Quantitative semantics — Grammar Layers + Quantitative Explanation of Events (Drive: 13. Essay skills)",
+   "topic": "Quantitative Semantics of Clauses",
+   "topic_n": 5
+  },
+  {
+   "question": "In Grammar Layers, the phrase \"law enforcement\" appears 6 times as a repeated anchor. Which measure does a repeated anchor raise?",
+   "choices": [
+    "Cohesion",
+    "Ambiguity rate",
+    "Precision ratio",
+    "Semantic density"
+   ],
+   "answer": 0,
+   "explanation": "Repeated core terms tie the passage together — that is cohesion (Grammar Layers gives the paragraph a high cohesion index, ≈ 0.72, on anchors like \"law enforcement\" × 6).",
+   "source": "CRMJ 100 Quantitative semantics — Grammar Layers + Quantitative Explanation of Events (Drive: 13. Essay skills)",
+   "topic": "Quantitative Semantics of Clauses",
+   "topic_n": 5
+  }
+ ]
+}
