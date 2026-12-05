@@ -450,12 +450,112 @@
     });
   }
 
+  // Scroll book for multi-set chapters (Damoni, Dec 4, 2026): per set
+  // file, a heading + a Full set row + its topic rows. Status from
+  // bookStatusFor (newest attempt wins) - attempts carry over.
+  function renderChapterBook(es, ch) {
+    document.getElementById('tp-title').textContent = ch + ' \u2014 Book';
+    document.getElementById('tp-note').textContent = 'Scroll book: one row per topic. Click a row to open its test. Mastered = 80%+ correct on your newest attempt.';
+    var main = document.getElementById('tp-main');
+    main.hidden = false;
+    var piebox = main.querySelector('.tp-piebox');
+    if (piebox) piebox.hidden = true;
+    var detail = document.getElementById('tp-detail');
+    if (detail) detail.innerHTML = '';
+    if (String(ch) === 'GRE General Test') {
+      var wr = document.createElement('p');
+      wr.innerHTML = '<a class="tp-practice" href="gre-writing.html">Analytical Writing \u2014 Analyze an Issue \u00B7 30 minutes \u00B7 writing practice</a>';
+      main.insertBefore(wr, main.children[1]);
+    }
+    Promise.all(es.map(function (e) {
+      return fetch(e.file, { cache: 'no-store' }).then(function (r) { return r.json(); })
+        .then(function (d) { return { entry: e, questions: d.questions || [] }; })
+        .catch(function () { return { entry: e, questions: [] }; });
+    })).then(function (groups) {
+      var hist = bookHist();
+      var totalTopics = 0, totalQ = 0, mastered = 0;
+      var html = '';
+      groups.forEach(function (g) {
+        var per = bookStatusFor(hist, g.entry.file, g.questions);
+        var byTopic = {}, order = [];
+        g.questions.forEach(function (q) {
+          if (!q.topic) return;
+          if (!byTopic[q.topic]) { byTopic[q.topic] = { topic: q.topic, n: q.topic_n || 0, questions: [] }; order.push(byTopic[q.topic]); }
+          byTopic[q.topic].questions.push(q);
+        });
+        order.sort(function (a, b) { return a.n - b.n; });
+        totalQ += g.questions.length;
+        html += '<h2 class="tp-book-set">' + esc(shortTitle(g.entry)) + '</h2>';
+        html += '<div class="tp-row"><a class="tp-row-link" href="exam.html?exam=' + encodeURIComponent(g.entry.file) + '">Full set exam</a><span class="tp-row-count">every topic in this set \u00B7 ' + g.questions.length + ' questions</span></div>';
+        order.forEach(function (t, i) {
+          var st = per[t.topic];
+          var correctN = st ? st.correct : 0;
+          var pct = st ? Math.round(100 * st.correct / st.n) : 0;
+          if (st && (st.correct / st.n) >= 0.8) mastered++;
+          totalTopics++;
+          html += '<div class="tp-row"><a class="tp-row-link" href="exam.html?exam=' + encodeURIComponent(g.entry.file) + '&topic=' + encodeURIComponent(t.topic) + '">' + (i + 1) + '. ' + esc(t.topic) + '</a><span class="tp-row-count">' + correctN + ' of ' + t.questions.length + ' \u00B7 ' + pct + '%</span></div>';
+        });
+      });
+      var box = document.createElement('div');
+      box.className = 'tp-book';
+      box.innerHTML = '<p class="tp-detail-counts">' + mastered + ' of ' + totalTopics + ' topics mastered \u00B7 ' + totalQ + ' questions</p>' + html;
+      main.appendChild(box);
+    }).catch(function () {
+      if (detail) detail.textContent = 'Could not load the book.';
+    });
+  }
+
+  // Scroll book for set-list chapters (Vocabulary, All Words): one row
+  // per set file; the row count on each set is its latest full attempt.
+  // combinedFile (e.g. vocab-all.json) is the compilation of the other
+  // sets: it gets a row but is not added into the standing total.
+  function renderSetBook(es, ch, combinedFile) {
+    document.getElementById('tp-title').textContent = ch + ' \u2014 Book';
+    document.getElementById('tp-note').textContent = 'Scroll book: one row per set. Click a row to open the set. The count on a row is your latest attempt on that set.';
+    var main = document.getElementById('tp-main');
+    main.hidden = false;
+    var piebox = main.querySelector('.tp-piebox');
+    if (piebox) piebox.hidden = true;
+    var detail = document.getElementById('tp-detail');
+    if (detail) detail.innerHTML = '';
+    Promise.all(es.map(function (e) {
+      return fetch(e.file, { cache: 'no-store' }).then(function (r) { return r.json(); })
+        .then(function (d) { return { entry: e, questions: d.questions || [] }; })
+        .catch(function () { return { entry: e, questions: [] }; });
+    })).then(function (groups) {
+      var hist = bookHist();
+      var totalQ = 0, mastered = 0, counted = 0;
+      var html = '';
+      groups.forEach(function (g, i) {
+        var isCombined = combinedFile && g.entry.file === combinedFile;
+        if (!isCombined) { totalQ += g.questions.length; counted++; }
+        var atts = (hist[g.entry.file] || []).filter(function (a) { return a && a.total > 0; });
+        var last = null, lastTs = -1;
+        atts.forEach(function (a) { var ts = Date.parse(a.ts || '') || 0; if (ts >= lastTs) { lastTs = ts; last = a; } });
+        var pct = last ? Math.round(100 * last.score / last.total) : 0;
+        if (last && pct >= 80 && !isCombined) mastered++;
+        var meta = last ? (last.score + ' of ' + last.total + ' \u00B7 ' + pct + '%') : (g.questions.length + ' questions \u00B7 not attempted');
+        html += '<div class="tp-row"><a class="tp-row-link" href="exam.html?exam=' + encodeURIComponent(g.entry.file) + '">' + (i + 1) + '. ' + esc(shortTitle(g.entry)) + (isCombined ? ' (all sets combined)' : '') + '</a><span class="tp-row-count">' + meta + '</span></div>';
+      });
+      var box = document.createElement('div');
+      box.className = 'tp-book';
+      box.innerHTML = '<p class="tp-detail-counts">' + mastered + ' of ' + counted + ' sets mastered \u00B7 ' + totalQ + ' questions</p>' + html;
+      main.appendChild(box);
+    }).catch(function () {
+      if (detail) detail.textContent = 'Could not load the book.';
+    });
+  }
+
   function renderChapter(es, ch, macro) {
     if (String(ch) === 'Sentence Construction') {
       // Scroll book, no pie (Damoni, Dec 3, 2026).
       renderTopicBook(es[0], { title: 'Sentence Construction', note: 'One book, six counted measures. Click a topic to open its test. Mastered = 80%+ correct. Teaching block for each topic is inside its test.' });
       return;
     }
+    if (String(ch) === 'Vocabulary') { renderSetBook(es, ch, 'vocab-all.json'); return; }
+    if (String(ch) === 'GRE Vocab Capacity (All Words)') { renderSetBook(es, ch, null); return; }
+    renderChapterBook(es, ch);
+    return;
     document.getElementById('tp-title').textContent = (/^\d+$/.test(String(ch)) ? 'Chapter ' + ch : ch) + ' \u2014 Topics';
     document.getElementById('tp-note').textContent = 'Status from your latest attempt on each topic \u2014 a topic run or a full set run, whichever is newer. Mastered = 80%+ correct. The % is your mastered share. A set\u2019s panel has a \u201CDone with this slice\u201D button: it marks the whole set complete, and it stands until you tap it again.';
     document.getElementById('tp-main').hidden = false;

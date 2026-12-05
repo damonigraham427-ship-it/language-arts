@@ -147,3 +147,4 @@ button.choice.wrong { background: #fee2e2; border-color: #dc2626; }
 .tp-row-count { color: #334155; white-space: nowrap; }
 .tp-detail-counts { margin: 0.2rem 0; font-weight: 600; }
 
+.tp-book-set { font-size: 19px; margin: 18px 0 6px; }
